@@ -1,5 +1,7 @@
-# Month 1 Curriculum Site
-
+# Content Management System.
+Module 1: Python and Tools
+The App is [here](https://c-m-s-for-python.netlify.app/) try it.
+<!--
 Static site plus a Decap CMS editor at /admin. Content lives in content/month1.json.
 
 ## Deploy
@@ -20,3 +22,4 @@ Only people with write access to the repo can edit. Viewing the site needs no lo
 
 ## Quick edit without the CMS
 Edit content/month1.json directly and commit.
+-->
