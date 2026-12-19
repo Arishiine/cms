@@ -1,0 +1,37 @@
+# Replace YOUR-GITHUB-USERNAME/YOUR-REPO-NAME before deploying.
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/YOUR-REPO-NAME
+  branch: main
+  base_url: https://api.netlify.com
+  auth_endpoint: auth
+
+publish_mode: simple
+media_folder: "content/media"
+public_folder: "/content/media"
+
+collections:
+  - name: curriculum
+    label: Curriculum
+    files:
+      - name: month1
+        label: "Month 1: Python and Tools"
+        file: "content/month1.json"
+        format: json
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Subtitle, name: subtitle, widget: string }
+          - label: Sessions
+            name: sessions
+            widget: list
+            summary: "S{{fields.session}} · {{fields.topic}}"
+            fields:
+              - { label: Week, name: week, widget: number, value_type: int, min: 1, max: 4 }
+              - { label: Session, name: session, widget: number, value_type: int, min: 1 }
+              - { label: Topic, name: topic, widget: string }
+              - { label: Learning Outcomes, name: outcomes, widget: text }
+              - { label: Trainer Activities, name: trainer, widget: text }
+              - { label: Trainee Activities, name: trainee, widget: text }
+              - { label: Resources, name: resources, widget: string }
+              - { label: Assessment, name: assessment, widget: string }
+              - { label: Status vs previous plan, name: status, widget: select, options: ["New", "Modified", "Retained"] }

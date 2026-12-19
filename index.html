@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Month 1: Python and Tools</title>
+<style>
+:root{--navy:#14284b;--gold:#b08a2e;--bg:#f6f7f9;--card:#fff;--ink:#1d2433;--mute:#5d6678;--line:#d9dde5;
+--new:#1f6b43;--mod:#8a6410;--ret:#5d6678}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--navy);color:#fff;padding:28px 20px;border-bottom:4px solid var(--gold)}
+.wrap{max-width:960px;margin:0 auto}
+h1{margin:0 0 4px;font-size:1.6rem}
+header p{margin:0;color:#cfd6e4}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.bar input,.bar select{padding:9px 12px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff}
+.bar input{flex:1;min-width:200px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.tabs button{padding:7px 14px;border:1px solid var(--line);background:#fff;border-radius:6px;font:inherit;cursor:pointer;color:var(--ink)}
+.tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+h2{font-size:1.1rem;color:var(--navy);margin:22px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:10px}
+summary{cursor:pointer;padding:12px 16px;display:flex;gap:12px;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;color:var(--mute);font-size:1.2rem}
+details[open] summary::after{content:"\2212"}
+.num{font-weight:600;color:var(--gold);white-space:nowrap}
+.topic{font-weight:600}
+.tag{font-size:.75rem;padding:2px 8px;border-radius:10px;border:1px solid currentColor;white-space:nowrap}
+.New{color:var(--new)}.Modified{color:var(--mod)}.Retained{color:var(--ret)}
+.body{padding:2px 16px 16px;border-top:1px solid var(--line);display:grid;gap:12px}
+.body h3{margin:12px 0 2px;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.body p{margin:0}
+.empty{color:var(--mute);padding:20px 0}
+footer{color:var(--mute);font-size:.85rem;padding:24px 0 40px}
+footer a{color:var(--navy)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1 id="title">Loading…</h1><p id="sub"></p></div></header>
+<main class="wrap">
+  <div class="bar">
+    <input id="q" type="search" placeholder="Search topics, outcomes, activities…">
+    <select id="st"><option value="">All statuses</option><option>New</option><option>Modified</option><option>Retained</option></select>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div id="list"></div>
+  <footer><a href="/admin/">Edit content</a></footer>
+</main>
+<script>
+let data = {sessions: []}, week = 0;
+const $ = id => document.getElementById(id);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+
+fetch('content/month1.json', {cache: 'no-cache'}).then(r => r.json()).then(d => {
+  data = d;
+  document.title = d.title;
+  $('title').textContent = d.title;
+  $('sub').textContent = d.subtitle || '';
+  buildTabs(); render();
+}).catch(() => { $('title').textContent = 'Could not load content'; });
+
+function buildTabs() {
+  const weeks = [...new Set(data.sessions.map(s => s.week))].sort((a, b) => a - b);
+  const t = $('tabs'); t.innerHTML = '';
+  [[0, 'All weeks'], ...weeks.map(w => [w, 'Week ' + w])].forEach(([w, label]) => {
+    const b = el('button', w === week ? 'on' : '', label);
+    b.onclick = () => { week = w; buildTabs(); render(); };
+    t.appendChild(b);
+  });
+}
+
+function field(parent, label, text) {
+  if (!text) return;
+  parent.appendChild(el('h3', '', label));
+  parent.appendChild(el('p', '', text));
+}
+
+function render() {
+  const q = $('q').value.trim().toLowerCase(), st = $('st').value;
+  const rows = data.sessions.filter(s =>
+    (!week || s.week === week) && (!st || s.status === st) &&
+    (!q || Object.values(s).join(' ').toLowerCase().includes(q)));
+  const out = $('list'); out.innerHTML = '';
+  if (!rows.length) { out.appendChild(el('p', 'empty', 'No sessions match.')); return; }
+  let cur = null;
+  rows.forEach(s => {
+    if (s.week !== cur) { cur = s.week; out.appendChild(el('h2', '', 'Week ' + cur)); }
+    const d = el('details'), sm = el('summary');
+    sm.append(el('span', 'num', 'Session ' + s.session), el('span', 'topic', s.topic));
+    if (s.status) { const t = el('span', 'tag ' + s.status, s.status); t.style.marginLeft = 'auto'; sm.style.flexWrap = 'wrap'; sm.append(t); sm.lastChild.style.marginRight = '12px'; }
+    const b = el('div', 'body');
+    field(b, 'Learning outcomes', s.outcomes);
+    field(b, 'Trainer activities', s.trainer);
+    field(b, 'Trainee activities', s.trainee);
+    field(b, 'Resources', s.resources);
+    field(b, 'Assessment', s.assessment);
+    d.append(sm, b); out.appendChild(d);
+  });
+}
+$('q').oninput = render; $('st').onchange = render;
+</script>
+</body>
+</html>

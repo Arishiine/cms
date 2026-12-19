@@ -1,0 +1,182 @@
+{
+  "title": "Month 1: Python and Tools",
+  "subtitle": "Flatiron Phase 1 (start): programming foundations. 4 weeks, 16 sessions.",
+  "sessions": [
+    {
+      "week": 1,
+      "session": 1,
+      "topic": "Introduction to Data Science, AI and ML",
+      "outcomes": "Define data science, AI, machine learning and generative AI and explain how they relate. Describe the data science workflow. Identify career paths and roles.",
+      "trainer": "Lecture on definitions and the workflow. Compare data scientist, analyst, data engineer and ML engineer roles. Discuss Kenyan case studies (M-Pesa fraud detection, agri-tech, health).",
+      "trainee": "Map a local problem to the data science workflow. Discuss career paths. Write personal learning goals.",
+      "resources": "Projector, slides, whiteboard, demo videos",
+      "assessment": "Oral questions, group discussion, individual reflection",
+      "status": "Modified"
+    },
+    {
+      "week": 1,
+      "session": 2,
+      "topic": "Python Tools and GitHub Introduction",
+      "outcomes": "Set up a Python environment (Anaconda, VS Code, Google Colab). Use Git and GitHub for version control. Push a first notebook to a repository.",
+      "trainer": "Demo VS Code and Colab setup. Walk through git init, add, commit, push. Live-create a GitHub repo.",
+      "trainee": "Set up VS Code and Anaconda. Open a notebook in Colab. Create a GitHub account. Push first notebook.",
+      "resources": "GitHub Docs, VS Code Docs, Git cheat sheet",
+      "assessment": "GitHub repo created and first notebook pushed",
+      "status": "Retained"
+    },
+    {
+      "week": 1,
+      "session": 3,
+      "topic": "Data Types, Variables and Operators",
+      "outcomes": "Declare variables. Apply int, float, str, bool. Use arithmetic, comparison and logical operators. Convert between types.",
+      "trainer": "Mini-lecture with real-world analogies. Live-code assignment and type casting. Demo operator precedence.",
+      "trainee": "Complete typed-variable exercises. Predict operator output. Practise type conversion.",
+      "resources": "W3Schools Python, GeeksforGeeks, Python.org Docs",
+      "assessment": "Exercises pushed to GitHub",
+      "status": "Retained"
+    },
+    {
+      "week": 1,
+      "session": 4,
+      "topic": "Strings, Lists and Basic Input/Output",
+      "outcomes": "Manipulate strings with methods. Create, index and slice lists. Use input() and print() to write simple interactive scripts.",
+      "trainer": "Walk through string methods and f-strings. Demo list creation, slicing and append. Show input() usage.",
+      "trainee": "Write string exercises. Create and modify lists. Build a simple interactive programme.",
+      "resources": "W3Schools, GeeksforGeeks, Python.org",
+      "assessment": "Interactive script pushed to GitHub",
+      "status": "Retained"
+    },
+    {
+      "week": 2,
+      "session": 5,
+      "topic": "Tuples, Dictionaries and Sets",
+      "outcomes": "Use tuples, dictionaries and sets. Choose the right structure for a scenario. Work with nested data.",
+      "trainer": "Explain each structure with real examples. Demo dict methods and set operations. Live-code a nested dict.",
+      "trainee": "Build a dictionary from scratch. Perform set operations. Access nested values.",
+      "resources": "W3Schools, GeeksforGeeks, Python Docs",
+      "assessment": "Data structure exercises pushed to GitHub",
+      "status": "Retained"
+    },
+    {
+      "week": 2,
+      "session": 6,
+      "topic": "Control Flow: Branching",
+      "outcomes": "Write conditional logic with if, elif, else. Apply Boolean operators. Handle nested conditions.",
+      "trainer": "Explain Boolean logic. Live-code branching scenarios. Trace nested conditions step by step.",
+      "trainee": "Solve branching exercises of rising difficulty. Trace output before running. Build a grade classifier.",
+      "resources": "W3Schools, Real Python, GeeksforGeeks",
+      "assessment": "Branching exercises including grade classifier",
+      "status": "Retained"
+    },
+    {
+      "week": 2,
+      "session": 7,
+      "topic": "Loops: for, while and Loop Control",
+      "outcomes": "Use for and while loops. Apply break, continue and pass. Implement nested loops.",
+      "trainer": "Introduce loops with examples. Live-code FizzBuzz. Trace nested iterations on the whiteboard.",
+      "trainee": "Write loops. Solve FizzBuzz. Build a number guessing game.",
+      "resources": "W3Schools, GeeksforGeeks, Real Python",
+      "assessment": "Loop challenge pushed to GitHub",
+      "status": "Retained"
+    },
+    {
+      "week": 2,
+      "session": 8,
+      "topic": "Functions and Scope",
+      "outcomes": "Define and call functions with parameters and return values. Distinguish local and global scope. Write documented functions.",
+      "trainer": "Explain the DRY principle. Demo positional, keyword and default arguments. Show scope examples and docstrings.",
+      "trainee": "Refactor procedural code into functions. Add docstrings. Fix scope errors.",
+      "resources": "W3Schools, Python Docs, Real Python",
+      "assessment": "Clean, documented functions pushed to GitHub",
+      "status": "Retained"
+    },
+    {
+      "week": 3,
+      "session": 9,
+      "topic": "List Comprehensions and Lambda Functions",
+      "outcomes": "Write list, dict and set comprehensions. Create lambda functions. Apply map(), filter() and zip().",
+      "trainer": "Compare loops and comprehensions side by side. Demo lambda, map, filter, zip.",
+      "trainee": "Refactor loops into comprehensions. Apply map and filter to a dataset.",
+      "resources": "W3Schools, Real Python, GeeksforGeeks",
+      "assessment": "Refactoring challenge",
+      "status": "Retained"
+    },
+    {
+      "week": 3,
+      "session": 10,
+      "topic": "Error Handling and Debugging",
+      "outcomes": "Handle errors with try, except, else, finally. Recognise common exceptions. Debug with print statements and the VS Code debugger.",
+      "trainer": "Introduce common exceptions. Demo try/except. Show breakpoints and watch variables.",
+      "trainee": "Write try/except blocks. Debug deliberately broken scripts. Raise custom exceptions.",
+      "resources": "Real Python, Python Docs, GeeksforGeeks",
+      "assessment": "Fix a set of broken scripts",
+      "status": "Retained"
+    },
+    {
+      "week": 3,
+      "session": 11,
+      "topic": "Modules, Packages and File Handling",
+      "outcomes": "Import standard library modules. Create custom modules. Read and write CSV, JSON and TXT files.",
+      "trainer": "Demo import syntax and the math, random, datetime modules. Show CSV and JSON read/write.",
+      "trainee": "Create a custom module. Read a CSV, process it and write output.",
+      "resources": "Python Docs, Real Python",
+      "assessment": "File handling assignment",
+      "status": "Retained"
+    },
+    {
+      "week": 3,
+      "session": 12,
+      "topic": "OOP: Classes, Objects and Methods",
+      "outcomes": "Explain encapsulation and abstraction. Create classes and objects with __init__, attributes and methods.",
+      "trainer": "Introduce OOP with a real-world analogy. Live-code a class. Explain self and __init__.",
+      "trainee": "Build a Student class with attributes and methods. Instantiate and test objects.",
+      "resources": "Python Docs, W3Schools, Real Python",
+      "assessment": "Class with 3+ attributes and 3+ methods",
+      "status": "Retained"
+    },
+    {
+      "week": 4,
+      "session": 13,
+      "topic": "OOP: Inheritance, Polymorphism and Encapsulation",
+      "outcomes": "Apply inheritance, method overriding and polymorphism. Use private attributes and @property.",
+      "trainer": "Extend a class with a child class. Demo super() and overriding. Walk through @property.",
+      "trainee": "Add a child class to the previous project. Override a method. Apply @property.",
+      "resources": "Python Docs, W3Schools, Real Python",
+      "assessment": "Inheritance and encapsulation challenge",
+      "status": "Retained"
+    },
+    {
+      "week": 4,
+      "session": 14,
+      "topic": "NumPy: Arrays and Operations",
+      "outcomes": "Create and manipulate NumPy arrays. Use indexing, slicing, reshaping and broadcasting. Apply statistical functions.",
+      "trainer": "Walk through 1D, 2D and 3D arrays. Demo broadcasting and np.mean, np.sum, np.std. Compare speed with Python lists.",
+      "trainee": "Complete array exercises. Slice and reshape arrays. Time NumPy against lists.",
+      "resources": "NumPy Docs, W3Schools, DataCamp",
+      "assessment": "NumPy code challenge",
+      "status": "Modified"
+    },
+    {
+      "week": 4,
+      "session": 15,
+      "topic": "Coding with AI Assistants: Prompting, Reviewing and Verifying",
+      "outcomes": "Use an AI coding assistant to explain, generate and debug code. Verify AI output with tests. Recognise hallucinated or insecure code and academic integrity rules.",
+      "trainer": "Demo prompting patterns for code (context, constraints, examples). Show an AI answer with a subtle bug and trace it. Set class rules on acceptable AI use.",
+      "trainee": "Solve two tasks with and without an assistant. Write tests to check AI-generated functions. Document prompts used in the notebook.",
+      "resources": "Course AI-use policy, Python unittest/pytest docs, assistant of choice",
+      "assessment": "Notebook with prompts, AI code, tests and a short critique",
+      "status": "New"
+    },
+    {
+      "week": 4,
+      "session": 16,
+      "topic": "Month 1 Mini-Project (Group Work)",
+      "outcomes": "Combine Python fundamentals into a working programme with clean code and Git workflow.",
+      "trainer": "Brief the project (for example a Kenyan expense or M-Pesa statement analyser). Monitor groups and review GitHub commits.",
+      "trainee": "Build in groups. Use branches or commits per member. Submit and demo.",
+      "resources": "Class notes, Jupyter notebooks, GitHub",
+      "assessment": "Mini-project repo submitted with README",
+      "status": "Retained"
+    }
+  ]
+}
