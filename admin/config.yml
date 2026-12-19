@@ -1,7 +1,7 @@
 # Replace YOUR-GITHUB-USERNAME/YOUR-REPO-NAME before deploying.
 backend:
   name: github
-  repo: YOUR-GITHUB-USERNAME/YOUR-REPO-NAME
+  repo: Arishiine/cms
   branch: main
   base_url: https://api.netlify.com
   auth_endpoint: auth
